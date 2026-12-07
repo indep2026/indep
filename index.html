@@ -72,6 +72,7 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 .tw{overflow-x:auto;background:#fff;border-radius:1rem;box-shadow:0 5px 0 #0002;margin:.6rem 0 2rem}
 .tw table{border-collapse:collapse;width:100%;font-size:.95rem}.tw th{background:var(--violet);color:#fff;text-align:left;white-space:nowrap}
 .tw th,.tw td{padding:.5rem .7rem;border-bottom:1px solid #eee}.tw .none{padding:1rem;text-align:center;font-weight:700}
+.fld[hidden]{display:none}
 .note{text-align:center;font-weight:700;margin:0 0 1.2rem}
 .msg{min-height:1.5rem;font-weight:800;text-align:center;margin:.4rem 0 0;padding:0 .5rem}.msg.ok{color:#0a7d3b}.msg.err{color:#c1121f}
 .sub{text-align:center}.sub .btn{font-size:1.15rem;padding:.7rem 2rem}.sub .btn:disabled{opacity:.6;cursor:wait}
@@ -80,7 +81,7 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 <nav><a href="#home">Home</a>
 <div class="dd"><button>Teams ▾</button><div><a href="#shift1">Shift I</a><a href="#shift2">Shift II</a></div></div>
 <div class="dd"><button>Events ▾</button><div><a href="#offstage">Off-stage events</a><a href="#onstage">On-stage events</a></div></div>
-<div class="dd"><button>Registration ▾</button><div><a href="#addincharges">Add Team In-charges</a></div></div>
+<div class="dd"><button>Registration ▾</button><div><a href="#addincharges">Add Team In-charges</a><a href="#folkdance">Folk Dance Variety Registration</a></div></div>
 <a href="#admin">Admin</a>
 <a href="#contact">Contact</a></nav></header>
 
@@ -114,6 +115,17 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 <section class="w"><form class="form" id="regForm">
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="sub"><button class="btn" id="regBtn" type="submit">Submit registration</button><p class="msg" id="regMsg" role="status" aria-live="polite"></p></div>
+</form></section></div>
+
+<div id="folkdance" class="page"><div class="ph"><h1>Folk Dance Variety Registration</h1><p>Choose your team and its folk dance variety. Each variety can be chosen by a maximum of 4 teams.</p></div>
+<section class="w"><form class="form" id="folkForm">
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<fieldset class="fs" style="--c:#12c2b3"><legend>Folk Dance</legend>
+<div class="fld"><label for="fdt">Team <span class="req">*</span></label><select id="fdt" name="team" required></select></div>
+<div class="fld"><label for="fdv">Song Variety <span class="req">*</span></label><select id="fdv" name="variety" required></select></div>
+<div class="fld" id="fdoWrap" hidden><label for="fdo">Type your folk dance variety <span class="req">*</span></label><input id="fdo" name="other" type="text" maxlength="100" autocomplete="off"></div>
+</fieldset>
+<div class="sub"><button class="btn" id="fdBtn" type="submit">Submit registration</button><p class="msg" id="fdMsg" role="status" aria-live="polite"></p></div>
 </form></section></div>
 
 <div id="admin" class="page"><div class="ph"><h1>Admin</h1><p>Download the registration details.</p></div>
@@ -187,7 +199,7 @@ $("e1").insertAdjacentHTML("afterend",'<p style="text-align:center"><button clas
 $("e2").insertAdjacentHTML("afterend",'<p style="text-align:center"><button class="btn" id="g2">General guidelines</button></p>');
 ["g1","g2"].forEach(i=>$(i).onclick=()=>open(["General guidelines","INDEP 2026","All events","",GEN]));
 /* ---- Registration: Add Team In-charges ---- */
-const SHEET_URL="https://script.google.com/macros/s/AKfycbz17zg4ueHHiY5h-n-4UjbgsYsyx5vLUuTBgdfvY6NJseCWqeYVg4ho8BFMhHERYdjh/exec"; /* Google Apps Script Web app URL (ends with /exec) */
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzfRztXHUoNQHe7BsPnq0m87cxXeKflInTcGSsHYXjWn8vaymtgDpngKQOkfcB3bPx7/exec"; /* Google Apps Script Web app URL (ends with /exec) */
 const ROLES=[["mgr","Team Manager (Faculty)","#7b2ff7"],["ug","Secretary (UG)","#ff3d81"],["pg","Secretary (PG)","#12c2b3"]];
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const DEPTS='<option value="">Select department</option>'+[["Shift I",S1],["Shift II",S2]].map(([g,L])=>`<optgroup label="${g}">${L.map(t=>`<option value="${esc(g+" – "+t)}">${esc(t)}</option>`).join("")}</optgroup>`).join("");
@@ -274,6 +286,37 @@ catch(e){say("Could not connect. Please check your internet connection and try a
 finally{b.disabled=false;b.textContent="Login"}});
 $("rf").onclick=async()=>{const b=$("rf");b.disabled=true;try{const j=await post(ADM);if(j.ok)load(j.rows);else{alert(j.error||"Could not refresh.")}}catch(e){alert("Could not refresh. Please try again.")}finally{b.disabled=false}};
 $("lo").onclick=()=>{ADM=null;MR=[];SR=[];$("tm").innerHTML=$("ts").innerHTML="";$("loginForm").reset();$("loginMsg").textContent="";showAdmin(false)};
+
+/* ---- Folk Dance Variety Registration (max 4 teams per variety, enforced by the script) ---- */
+const FOLK=["கரகாட்டம் (தமிழ்நாடு)", "ஒயிலாட்டம் (தமிழ்நாடு)", "மயிலாட்டம் (தமிழ்நாடு)", "பொய்க்கால் குதிரையாட்டம் (தமிழ்நாடு)", "காவடியாட்டம் (தமிழ்நாடு)", "கும்மியாட்டம் (தமிழ்நாடு)", "கோலாட்டம் (தமிழ்நாடு)", "தேவராட்டம் (தமிழ்நாடு)", "தப்பாட்டம் (தமிழ்நாடு)", "சிலம்பாட்டம் (தமிழ்நாடு)", "புலியாட்டம் (தமிழ்நாடு)", "மாடாட்டம் (தமிழ்நாடு)", "பொம்மலாட்டம் (தமிழ்நாடு)", "தெருக்கூத்து (தமிழ்நாடு)", "குறவன் குறத்தி ஆட்டம் (தமிழ்நாடு)", "ஜிக்காட்டம் (தமிழ்நாடு)", "சேவையாட்டம் (தமிழ்நாடு)", "வள்ளிக்கும்மி (தமிழ்நாடு)", "காளியாட்டம் (தமிழ்நாடு)", "உருமி மேள ஆட்டம் (தமிழ்நாடு)", "திம்சா (ஆந்திரப் பிரதேசம்)", "லம்பாடி (ஆந்திரப் பிரதேசம் / தெலங்கானா)", "பெரினி சிவதாண்டவம் (தெலங்கானா)", "டொள்ளு குனிதா (கர்நாடகா)", "வீரகாசே (கர்நாடகா)", "திருவாதிரைக்களி (கேரளா)", "ஒப்பனா (கேரளா)", "தேய்யம் (கேரளா)", "லாவணி (மகாராஷ்டிரா)", "கோலி ஆட்டம் (மகாராஷ்டிரா)", "கர்பா (குஜராத்)", "தாண்டியா ராஸ் (குஜராத்)", "கும்மர் (ராஜஸ்தான்)", "கல்பேலியா (ராஜஸ்தான்)", "பாங்க்ரா (பஞ்சாப்)", "கித்தா (பஞ்சாப்)", "பாக் (பஞ்சாப்)", "பிஹு (அசாம்)", "புருலியா சாவ் (மேற்கு வங்காளம்)", "சம்பல்புரி (ஒடிசா)", "ஜுமர் (ஜார்க்கண்ட்)", "பந்தி (சத்தீஸ்கர்)", "மட்கி (மத்தியப் பிரதேசம்)", "சர்குலா (உத்தரப் பிரதேசம்)", "நட்டி (இமாச்சலப் பிரதேசம்)", "ரௌஃப் (ஜம்மு மற்றும் காஷ்மீர்)", "தாங்-டா (மணிப்பூர்)", "சேராவ் (மிசோரம்)", "நோங் கிரெம் (மேகாலயா)", "சாங் லோ (நாகாலாந்து)"];
+const FOLK_LIMIT=4,FOLK_OTHER="__other__",nk=t=>String(t).normalize("NFC").replace(/\s+/g," ").trim().toLowerCase();
+let FC={};
+$("fdt").innerHTML=DEPTS.replace("Select department","Select team");
+function fdOther(){const on=$("fdv").value===FOLK_OTHER;$("fdoWrap").hidden=!on;$("fdo").required=on;if(!on)$("fdo").value=""}
+function fdOptions(){const v=$("fdv"),cur=v.value;
+v.innerHTML='<option value="">Select song variety</option>'+FOLK.map((t,i)=>{const n=FC[nk(t)]||0,left=FOLK_LIMIT-n,full=left<=0;
+return `<option value="${esc(t)}"${full?" disabled":""}>${i+1}. ${esc(t)}${full?" — Full (4 of 4 teams)":n?` — ${left} slot${left>1?"s":""} left`:""}</option>`}).join("")+`<option value="${FOLK_OTHER}">${FOLK.length+1}. Other (type your own)</option>`;
+v.value=cur;if(v.selectedOptions[0]&&v.selectedOptions[0].disabled)v.value="";fdOther()}
+async function loadFC(){if(SHEET_URL.startsWith("PASTE"))return;try{const j=await post({action:"folk_counts"});if(j.ok){FC=j.counts||{};fdOptions()}}catch(e){}}
+fdOptions();$("fdv").addEventListener("change",fdOther);loadFC();
+addEventListener("hashchange",()=>{if(location.hash=="#folkdance")loadFC()});
+$("folkForm").addEventListener("submit",async ev=>{ev.preventDefault();
+const f=ev.target,m=$("fdMsg"),b=$("fdBtn"),say=(t,ok)=>{m.textContent=t;m.className="msg "+(ok?"ok":"err")};
+if(f.website.value)return;
+if(!f.checkValidity()){f.reportValidity();return}
+if(SHEET_URL.startsWith("PASTE")){say("Registration is not connected to the Google Sheet yet. Please contact the organisers.",false);return}
+const custom=f.variety.value===FOLK_OTHER,v=custom?f.other.value.replace(/\s+/g," ").trim():f.variety.value;
+if(v.length<2){say("Please type the folk dance variety.",false);return}
+if(custom){const base=t=>nk(t.replace(/\([^)]*\)/g,"")),hit=FOLK.find(x=>nk(x)==nk(v)||(base(v)&&base(x)==base(v)));
+if(hit){say(`"${hit}" is already in the list. `+((FC[nk(hit)]||0)>=FOLK_LIMIT?"It already has 4 teams, so please choose a different variety.":"Please choose it from the list."),false);return}
+if((FC[nk(v)]||0)>=FOLK_LIMIT){say(`"${v}" has already been chosen by 4 teams. Please choose something from the list.`,false);return}}
+b.disabled=true;b.textContent="Submitting…";say("",true);
+try{const j=await post({action:"folk_register",team:f.team.value,variety:v,custom:custom,website:""});
+if(j.counts){FC=j.counts}
+if(j.ok){f.reset();fdOptions();say(`Thank you! Your team is registered for "${v}".`,true)}
+else{fdOptions();say(j.error||"Something went wrong. Please try again.",false)}}
+catch(e){say("Could not submit. Please check your internet connection and try again.",false)}
+finally{b.disabled=false;b.textContent="Submit registration"}});
 
 $("dx").onclick=()=>$("dlg").classList.remove("show");
 $("dlg").onclick=e=>{if(e.target.id=="dlg")$("dlg").classList.remove("show")};
