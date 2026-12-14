@@ -82,7 +82,7 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 <nav><a href="#home">Home</a>
 <div class="dd"><button>Teams ▾</button><div><a href="#shift1">Shift I</a><a href="#shift2">Shift II</a></div></div>
 <div class="dd"><button>Events ▾</button><div><a href="#offstage">Off-stage events</a><a href="#onstage">On-stage events</a></div></div>
-<div class="dd"><button>Registration ▾</button><div><a href="https://sjcindep.frontierwox.in/login.html" target="_blank" rel="noopener">Events Registration</a><a href="#addincharges">Add Team In-charges</a><a href="#folkdance">Folk Dance Variety Registration</a></div></div>
+<div class="dd"><button>Registration ▾</button><div><a href="https://sjcindep.frontierwox.in/login.html" target="_blank" rel="noopener">Events Registration</a><a href="#addincharges">Add Team In-charges</a><a href="#folkdance">Folk Dance Variety Registration</a><a href="#bankdetails">Team Managers Account Details</a></div></div>
 <a href="#admin">Admin</a>
 <a href="#contact">Contact</a></nav></header>
 
@@ -127,6 +127,20 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 <div class="fld" id="fdoWrap" hidden><label for="fdo">Type your folk dance variety <span class="req">*</span></label><input id="fdo" name="other" type="text" maxlength="100" autocomplete="off"></div>
 </fieldset>
 <div class="sub"><button class="btn" id="fdBtn" type="submit">Submit registration</button><p class="msg" id="fdMsg" role="status" aria-live="polite"></p></div>
+</form></section></div>
+
+<div id="bankdetails" class="page"><div class="ph"><h1>Team Managers Account Details</h1><p>Select your team and enter the Team Manager’s bank account details exactly as in the bank passbook.</p></div>
+<section class="w"><form class="form" id="bankForm" novalidate>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<fieldset class="fs" style="--c:#ff9f1c"><legend>Bank account details</legend>
+<div class="fld"><label for="bkt">Team Name <span class="req">*</span></label><select id="bkt" name="team" required></select></div>
+<div class="fld"><label for="bkn">Name of the Team Manager <span class="req">*</span></label><input id="bkn" name="name" type="text" required minlength="2" maxlength="80" autocomplete="off"></div>
+<div class="fld"><label for="bka">A/C No. <span class="req">*</span></label><input id="bka" name="acno" type="text" inputmode="numeric" required pattern="[0-9]{9,18}" maxlength="18" title="Enter 9 to 18 digits" autocomplete="off"></div>
+<div class="fld"><label for="bkb">Bank Name <span class="req">*</span></label><input id="bkb" name="bank" type="text" required minlength="2" maxlength="80" autocomplete="off"></div>
+<div class="fld"><label for="bkr">Branch Name <span class="req">*</span></label><input id="bkr" name="branch" type="text" required minlength="2" maxlength="80" autocomplete="off"></div>
+<div class="fld"><label for="bki">IFSC Code <span class="req">*</span></label><input id="bki" name="ifsc" type="text" required pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}" maxlength="11" title="11 characters, e.g. SBIN0001234" autocomplete="off" style="text-transform:uppercase"></div>
+</fieldset>
+<div class="sub"><button class="btn" id="bkBtn" type="submit">Submit details</button><p class="msg" id="bkMsg" role="status" aria-live="polite"></p></div>
 </form></section></div>
 
 <div id="admin" class="page"><div class="ph"><h1>Admin</h1><p>Download the registration details.</p></div>
@@ -232,6 +246,23 @@ else say(j.error||"Something went wrong. Please try again.",false)
 }catch(e){say("Could not submit. Please check your internet connection and try again.",false)}
 finally{b.disabled=false;b.textContent="Submit registration"}
 });
+
+/* ---- Registration: Team Managers Account Details ---- */
+$("bkt").innerHTML=DEPTS;
+$("bankForm").addEventListener("submit",async ev=>{
+ev.preventDefault();
+const f=ev.target,m=$("bkMsg"),b=$("bkBtn"),say=(t,ok)=>{m.textContent=t;m.className="msg "+(ok?"ok":"err")};
+if(f.website.value)return;
+f.ifsc.value=f.ifsc.value.trim().toUpperCase();f.acno.value=f.acno.value.replace(/\s+/g,"");
+if(!f.checkValidity()){f.reportValidity();return}
+if(SHEET_URL.startsWith("PASTE")){say("Registration is not connected to the Google Sheet yet. Please contact the organisers.",false);return}
+const d={action:"bank_register",website:"",team:f.team.value,name:f.name.value.trim(),acno:f.acno.value,bank:f.bank.value.trim(),branch:f.branch.value.trim(),ifsc:f.ifsc.value};
+b.disabled=true;b.textContent="Submitting…";say("",true);
+try{const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify(d)}),j=await r.json();
+if(j.ok){f.reset();say("Thank you! Your account details have been submitted.",true)}
+else say(j.error||"Something went wrong. Please try again.",false)}
+catch(e){say("Could not submit. Please check your internet connection and try again.",false)}
+finally{b.disabled=false;b.textContent="Submit details"}});
 
 /* ---- Admin: login + CSV / PDF downloads ---- */
 let ADM=null,MC=["S.No","Department","Team Manager (Faculty)","Email","Phone"],SC=["S.No","Department","Role","Secretary Name","Email","Phone"],MR=[],SR=[],N=0;
