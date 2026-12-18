@@ -77,12 +77,29 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 .note{text-align:center;font-weight:700;margin:0 0 1.2rem}
 .msg{min-height:1.5rem;font-weight:800;text-align:center;margin:.4rem 0 0;padding:0 .5rem}.msg.ok{color:#0a7d3b}.msg.err{color:#c1121f}
 .sub{text-align:center}.sub .btn{font-size:1.15rem;padding:.7rem 2rem}.sub .btn:disabled{opacity:.6;cursor:wait}
+.rsel{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));max-width:44rem;margin:0 auto 1.5rem}
+.rsel select{width:100%;font:700 1.05rem var(--b);color:var(--ink);background:#fff;padding:.7rem .9rem;border:3px solid var(--violet);border-radius:1rem}
+.rsel select:disabled{opacity:.55;border-color:#d9cdf0}
+.rh{text-align:center;margin-bottom:1.2rem}.rh h2{font:800 2.2rem var(--h);color:var(--violet);margin:0}
+.rh span{display:inline-block;background:var(--pink);color:#fff;font:800 1.1rem var(--h);padding:.15rem 1.1rem;border-radius:2rem}
+.rg{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.rc{background:#fff;border-radius:1.6rem;overflow:hidden;box-shadow:0 6px 0 #0002;border:3px solid var(--a)}
+.rc .top{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;text-align:center;padding:.8rem}
+.rc .rm{font-size:3rem;line-height:1}.rc .rp{font:800 1.4rem var(--h)}
+.rc .bd{padding:.9rem 1.2rem 1.2rem}.rc .rd{font:800 1.25rem var(--h);color:var(--ink);margin-bottom:.5rem}
+.rc ul{list-style:none;margin:0;padding:0}.rc li{padding:.45rem 0;border-top:1px dashed #d9cdf0}
+.rc li b{display:block}.rc li small{font-weight:700;color:#5b4a82}
+.rc .rl{margin-top:.6rem;display:inline-block;background:var(--yellow);font-weight:800;padding:.15rem .8rem;border-radius:2rem}
+.rempty{text-align:center;font-weight:800;font-size:1.1rem;padding:2rem}
+.new{display:inline-block;background:#e63946;color:#fff;font:800 .7rem var(--h);letter-spacing:.5px;padding:.05rem .45rem;border-radius:.6rem;margin-left:.25rem;vertical-align:middle;box-shadow:0 0 0 0 #ffd23f}
+@media(prefers-reduced-motion:no-preference){.new{animation:nb 1s steps(1,end) infinite}@keyframes nb{0%{opacity:1;box-shadow:0 0 8px 3px #ffd23f}50%{opacity:.15;box-shadow:none}}}
 </style></head><body>
 <header><a class="logo" href="#home">🎭 INDEP 2026</a>
 <nav><a href="#home">Home</a>
 <div class="dd"><button>Teams ▾</button><div><a href="#shift1">Shift I</a><a href="#shift2">Shift II</a></div></div>
 <div class="dd"><button>Events ▾</button><div><a href="#offstage">Off-stage events</a><a href="#onstage">On-stage events</a></div></div>
 <div class="dd"><button>Registration ▾</button><div><a href="https://sjcindep.frontierwox.in/login.html" target="_blank" rel="noopener">Events Registration</a><a href="#addincharges">Add Team In-charges</a><a href="#folkdance">Folk Dance Variety Registration</a><a href="#bankdetails">Team Managers Account Details</a></div></div>
+<a href="#results">Results <span class="new">NEW</span></a>
 <a href="#admin">Admin</a>
 <a href="#contact">Contact</a></nav></header>
 
@@ -94,7 +111,7 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 <h2>Welcome, artists, dreamers and performers!</h2>
 <div class="date">📅 18 &amp; 19 December 2026</div>
 <p>Step into two days of colour, music, rhythm and imagination, where every department sends its finest talent to the stage.</p>
-<a class="btn" href="#offstage">Off-stage events</a><a class="btn" href="#onstage">On-stage events</a></div></div>
+<a class="btn" href="#offstage">Off-stage events</a><a class="btn" href="#onstage">On-stage events</a><a class="btn" href="#results">🏆 Results <span class="new">NEW</span></a></div></div>
 <section class="w"><h2 class="t">INDEP</h2>
 <div class="intro"><div><p>INDEP is the annual inter-departmental fine arts festival of St. Joseph’s College (Autonomous), Tiruchirappalli, organised by the Fine Arts Association. It celebrates creativity beyond the classroom.</p>
 <p>Departments from Shift I and Shift II compete in dance, drama, music, painting, writing, photography, film and more, and every event earns points for the department’s team.</p></div>
@@ -128,6 +145,12 @@ footer{background:#2a1a4a;color:#fff;text-align:center;padding:1.2rem;font-size:
 </fieldset>
 <div class="sub"><button class="btn" id="fdBtn" type="submit">Submit registration</button><p class="msg" id="fdMsg" role="status" aria-live="polite"></p></div>
 </form></section></div>
+
+<div id="results" class="page"><div class="ph"><h1>Results</h1><p>Select the Shift and the Event to see the winners.</p></div>
+<section class="w"><div class="rsel">
+<div class="fld"><label for="rsh">Shift</label><select id="rsh"></select></div>
+<div class="fld"><label for="rev">Event</label><select id="rev" disabled><option value="">Select shift first</option></select></div></div>
+<div id="rout" aria-live="polite"><p class="rempty">🏆 Choose a Shift and an Event above.</p></div></section></div>
 
 <div id="bankdetails" class="page"><div class="ph"><h1>Team Managers Account Details</h1><p>Select your team and enter the Team Manager’s bank account details exactly as in the bank passbook.</p></div>
 <section class="w"><form class="form" id="bankForm" novalidate>
@@ -246,6 +269,21 @@ else say(j.error||"Something went wrong. Please try again.",false)
 }catch(e){say("Could not submit. Please check your internet connection and try again.",false)}
 finally{b.disabled=false;b.textContent="Submit registration"}
 });
+
+/* ---- Results ---- */
+const RES={"Shift I":[{"e":"Poetry Writing in Tamil","r":[["III",4,"Economics","Ranjith SA","26UEC113"],["II",14,"Botany","Vani Sri","26PBO110"],["I",25,"Chemistry","Josephine Miriyam A","25PCH809"]]},{"e":"Poetry Writing in English","r":[["III",23,"Chemistry","Jenifer Jasmine Mary P","25PCH103"],["II",26,"Commerce","Sanvia Lawrence","26PCO106"],["I",9,"Physics","Christopher M","24UPH224"]]},{"e":"Cartooning","r":[["III",17,"HRM","Ruban Raj S","25PHR108"],["II",28,"Botany","Ida Sheryl M","24UBO126"],["I",12,"Economics","Mariya Roshan P","24UEC109"]]},{"e":"Dancing Brush","r":[["III",27,"Botany","M Megdelin Jermitha","25UBO116"],["II",23,"Commerce","Kathir","24UCO274"],["I",26,"Comp. Science","Brave Epson","25UCS144"]]},{"e":"Poster Making","r":[["III",21,"Economics","Mariya Roshan P","24UEC109"],["II",9,"Mathematics","Maheshwaran. M","26PMA114"],["I",19,"Chemistry","Pio Jeny M","25PCH810"]]},{"e":"Collage","r":[["III",20,"HRM","Jaya prathap J","25PHR132"],["II",6,"Statistics","Saranya Devi S","25UST109"],["I",18,"History","Kalpana S","25PHS804"]]},{"e":"Rangoli","r":[["III",25,"History","Rishi Sharmila G","25UHS136"],["II",1,"Botany","Vani Sri","26PBO110"],["I",9,"Commerce","Sivaranjini N","25PCO121"]]},{"e":"Spot Photography","r":[["III",23,"Physics","Veeragopinath. V","24UPH235"],["II",19,"Chemistry","Harish Kumar R","25PCH130"],["I",27,"Mathematics","Kousick. R","25PMA803"]]},{"e":"Indep Director","r":[["III",16,"Botany","Prasanna S M","25PBO109"],["II",8,"Mathematics","Anto Abilash A","24UMA111"],["I",11,"Commerce","Sai Ganesh M","25UCO170"]]},{"e":"Quiz","r":[["III",25,"Economics","Ranjith S A","26UEC113"],["III",25,"Economics","Dhanusibitha S","25PEC105"],["II",29,"English","Babiyana J","25PEN104"],["II",29,"English","Rohith Praveen S","24UEN106"],["I",3,"Commerce","Bruce Willis G","26UCO210"],["I",3,"Commerce","Hariraj Ms","24UCO118"]]},{"e":"Essay Writing in Tamil","r":[["III",21,"Tamil","Divyalakshmi P","26PTA810"],["II",17,"Chemistry","Josephine Miriyam A","25PCH809"],["I",15,"Physics","Christopher. M","24UPH224"]]},{"e":"Essay Writing in English","r":[["III",7,"English","Babiyana J","25PEN104"],["II",27,"Chemistry","Pio Jeny M","25PCH810"],["I",29,"Commerce","Sanvia Lawrence","26PCO106"]]},{"e":"Reels Contest","r":[["III",10,"Botany","Prasanna S M","25PBO109"],["II",15,"Commerce","Sheshgiri K","25PCO114"],["I",24,"Mathematics","Anto Abilash. A","24UMA111"]]}],"Shift II":[{"e":"Poetry Writing in Tamil","r":[["III",16,"B.Com. Honours","Sanjana C.","24UCR525"],["II",1,"Strategic Finance","Yuvathi","24UCF508"],["I",18,"Physics","M. Nivethitha","26PPH811"]]},{"e":"Poetry Writing in English","r":[["III",27,"Business Analytics","Kirupakari","25UCB520"],["II",22,"Counselling Psychology","Dharshika Anandan Sampath Kumar","26PCP824"],["I",6,"Com. Honours","Adhitya Pandiyan B.","24UCR520"]]},{"e":"Cartooning","r":[["III",18,"Data Science","Saranya A","25PDS816"],["II",3,"Information Technology","Yuvaraj Vinothkumar D","26PCS839"],["I",22,"Counselling Psychology","Rakshana S","26PCP823"]]},{"e":"Dancing Brush","r":[["III",14,"English","Balanithish B","25PEN817"],["II",12,"Bio Chemistry and Biotechnology","Maron Jeffrey. A","26UBT516"],["I",25,"B.Voc SD and SA","Sorna Kaleeshwaran K","24USS144"]]},{"e":"Poster Making","r":[["III",13,"Electronics","Ajay joseph raj","24UEL511"],["II",22,"Stategic Finance","Udhayavennila R","26UCF550"],["I",6,"B.Voc SD and SA","Sorna Kaleeshwaran K","24USS144"]]},{"e":"Collage","r":[["III",13,"B.Voc SD and SA","Jaivarshan R","26USS133"],["II",10,"Commerce CA","Harshini.V","25PCC812"],["I",16,"Counselling Psychology","Rakshana S","26PCP823"]]},{"e":"Rangoli","r":[["III",21,"English","Kevin Axiliya S","24UEN543"],["II",26,"Stategic Finance","Rithivadani S","26UCF502"],["I",5,"Counselling Psychology","Rakshana S","26PCP823"]]},{"e":"Spot Photography","r":[["III",9,"Bio Chemistry and Biotechnology","Surendra kumar S","26PBT818"],["II",17,"English","Balanithish B","25PEN817"],["I",2,"Viscomm and Physical Education","Akash Suruban.A","26PVC810"]]},{"e":"Indep Director","r":[["III",14,"English","Balanithish B","25PEN817"],["II",3,"Com. Honors","Gnaneshwaran G.","26UCR523"],["I",17,"Commerce CA","Vijayaraghavan.N","25PCC813"]]},{"e":"Quiz","r":[["III",2,"Artificial Intelligence","Nandakumaaran N I","25PAI820"],["III",2,"Artificial Intelligence","Srinidhi S","24UAI511"],["II",27,"Comp. Science","Andrew Basker J","24UCS513"],["II",27,"Comp. Science","Orvin Roger Ja","24UCS657"],["I",26,"Counselling Psychology","Faheema Banu A","25PCP832"],["I",26,"Counselling Psychology","Sumaiya Amirun A","26PCP827"]]},{"e":"Essay Writing in Tamil","r":[["III",4,"Commerce CA","Vasantha Priyan.A","25PCC830"],["II",14,"Business Analytics","Deniya . N","26UCB567"],["I",24,"Electronics","Wesly R","26UEL504"]]},{"e":"Essay Writing in English","r":[["III",5,"Bio Chemistry and Biotechnology","Amala Evangeline. M","25UBT536"],["II",25,"Business Analytics","Arshiya Fahreen","24UCB517"],["I",8,"Counselling Psychology","P. Amee Karunya","25PCP820"]]},{"e":"Reels Contest","r":[["III",17,"Electronics","Vignesh S","25PEL807"],["II",27,"Business Analytics","Anandha Kumar .S","24UCB534"],["I",11,"English","Anupriya V","24UEN510"]]}]};
+const MED={I:["🥇","1st Place","#ffb703","#ff9f1c"],II:["🥈","2nd Place","#12c2b3","#3a86ff"],III:["🥉","3rd Place","#ff9f1c","#e63946"]};
+$("rsh").innerHTML='<option value="">Select shift</option>'+Object.keys(RES).map(k=>`<option>${esc(k)}</option>`).join("");
+function rsEvents(){const sh=$("rsh").value,keep=$("rev").value,e=$("rev");
+e.disabled=!sh;e.innerHTML=sh?'<option value="">Select event</option>'+RES[sh].map(x=>`<option>${esc(x.e)}</option>`).join(""):'<option value="">Select shift first</option>';
+if(sh&&RES[sh].some(x=>x.e==keep))e.value=keep}
+function rsShow(){const sh=$("rsh").value,en=$("rev").value,o=$("rout");
+if(!sh||!en){o.innerHTML='<p class="rempty">🏆 Choose '+(sh?"an Event":"a Shift and an Event")+' above.</p>';return}
+const ev=RES[sh].find(x=>x.e==en);if(!ev){return}
+const g={};ev.r.forEach(r=>(g[r[0]]=g[r[0]]||[]).push(r));
+o.innerHTML=`<div class="rh"><h2>${esc(ev.e)}</h2><span>${esc(sh)}</span></div><div class="rg">`+["I","II","III"].filter(p=>g[p]).map(p=>{const m=MED[p],L=g[p];
+return `<div class="rc" style="--a:${m[2]};--b:${m[3]}"><div class="top"><div class="rm">${m[0]}</div><div class="rp">${m[1]}</div></div><div class="bd"><div class="rd">${esc(L[0][2])}</div><ul>${L.map(r=>`<li><b>${esc(r[3])}</b><small>Reg. No.: ${esc(r[4])}</small></li>`).join("")}</ul><span class="rl">Lot No. ${esc(L[0][1])}</span></div></div>`}).join("")+"</div>"}
+$("rsh").addEventListener("change",()=>{rsEvents();rsShow()});$("rev").addEventListener("change",rsShow);
 
 /* ---- Registration: Team Managers Account Details ---- */
 $("bkt").innerHTML=DEPTS;
